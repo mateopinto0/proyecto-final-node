@@ -1,11 +1,13 @@
-const http = require('http');
+import express from "express";
+import cors from "cors";
+import productoRoutes from "./src/routes/producto.routes.js";
 
-const server = http.createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Hola, mundo!');
-});
+const app = express();
+app.use(cors());
+app.use(express.json());
 
-server.listen(3000, () => {
-  console.log(`Servidor corriendo en http://localhost:3000`);
+app.use("/api/productos", productoRoutes);
+
+app.listen(3000, () => {
+  console.log("Servidor corriendo en http://localhost:3000");
 });
