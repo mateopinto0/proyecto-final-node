@@ -30,10 +30,13 @@ export const getProductById = async (id) => {
 }
 
 export const createProduct = async (product) => {
-    const docRef = await addDoc(productosRef, product.toFirestore());
-    return { id: docRef.id, ...product.toFirestore() };
+  const data = typeof product?.toFirestore === "function"
+    ? product.toFirestore()
+    : { ...product };
 
-}
+  const docRef = await addDoc(productosRef, data);
+  return { id: docRef.id, ...data };
+};
 
 export const deleteProduct = async (id) => {
     const docRef = doc(db, 'products', id);

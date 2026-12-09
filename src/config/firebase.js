@@ -6,12 +6,12 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCr_QqHPKLuP4qZ_yjSi1XpeMMh60cuybQ",
-  authDomain: "curso-node-298f1.firebaseapp.com",
-  projectId: "curso-node-298f1",
-  storageBucket: "curso-node-298f1.firebasestorage.app",
-  messagingSenderId: "978927160411",
-  appId: "1:978927160411:web:bd00345422caf1ba41037e"
+  apiKey: process.env.FIREBASE_API_KEY,
+  authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.FIREBASE_APP_ID,
 };
 
 // Initialize Firebase
